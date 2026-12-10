@@ -1,4 +1,4 @@
-﻿Imports System.IO
+Imports System.IO
 Imports System.Drawing
 Imports System.Reflection
 
@@ -40,6 +40,7 @@ Public Class Form1
     Private winHeight As Integer = 0
     Private autoUpdateEnabled As Boolean = True
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        EnsureArgumentsMenuItem()
         sRootDir = GetRootDir()
         sAssetDir = sRootDir & "\assets\"
         sLogoDir = sRootDir & "\assets\logo\"
@@ -491,11 +492,11 @@ LoadIni()
     '   ikonuyla ve adına " (missing)" eklenerek gösterilir.
     Private Sub AddDbItem(flowPanel As FlowLayoutPanel, item As DatabaseManager.DbItem, unavailableIcon As String)
         If IsUrl(item.Path) Then
-            AddLauncherItem(flowPanel, item.Name, item.Path, item.IconPath)
+            AddLauncherItem(flowPanel, item.Name, item.Path, item.IconPath, "", item.Arguments)
         ElseIf File.Exists(item.Path) OrElse Directory.Exists(item.Path) Then
-            AddLauncherItem(flowPanel, item.Name, item.Path, item.IconPath)
+            AddLauncherItem(flowPanel, item.Name, item.Path, item.IconPath, "", item.Arguments)
         Else
-            AddLauncherItem(flowPanel, item.Name & " (missing)", item.Path, item.IconPath, unavailableIcon)
+            AddLauncherItem(flowPanel, item.Name & " (missing)", item.Path, item.IconPath, unavailableIcon, item.Arguments)
         End If
     End Sub
 
@@ -761,14 +762,14 @@ LoadIni()
         End Try
         Return ""
     End Function
-    Private Sub AddLauncherItem(flowPanel As FlowLayoutPanel, name As String, path As String, iconPath As String, Optional forcedIconPath As String = "")
+    Private Sub AddLauncherItem(flowPanel As FlowLayoutPanel, name As String, path As String, iconPath As String, Optional forcedIconPath As String = "", Optional arguments As String = "")
         Dim itemPanel As New Panel With {
             .Width = 80,
             .Height = 100,
             .Margin = New Padding(5)
         }
-        ' Tag'de path ve iconPath'i sakla
-        itemPanel.Tag = New With {.Path = path, .IconPath = iconPath}
+        ' Tag'de path, iconPath ve parametreleri sakla
+        itemPanel.Tag = New ItemTag With {.Path = path, .IconPath = iconPath, .Arguments = If(arguments, "")}
 
         Dim picBox As New PictureBox With {
             .Width = ICON_SIZE,
@@ -871,11 +872,11 @@ LoadIni()
 
         ' Event handler'ları ekle
         If launchMode = "SingleClick" Then
-            AddHandler picBox.Click, Sub() LaunchItem(path)
-            AddHandler lblName.Click, Sub() LaunchItem(path)
+            AddHandler picBox.Click, Sub() LaunchItemFromPanel(itemPanel)
+            AddHandler lblName.Click, Sub() LaunchItemFromPanel(itemPanel)
         Else
-            AddHandler picBox.DoubleClick, Sub() LaunchItem(path)
-            AddHandler lblName.DoubleClick, Sub() LaunchItem(path)
+            AddHandler picBox.DoubleClick, Sub() LaunchItemFromPanel(itemPanel)
+            AddHandler lblName.DoubleClick, Sub() LaunchItemFromPanel(itemPanel)
         End If
 
         ' Context menu için MouseDown
@@ -999,8 +1000,29 @@ LoadIni()
     Private Shared Function DestroyIcon(hIcon As IntPtr) As Boolean
     End Function
 
-    Private Sub LaunchItem(path As String)
+    Private Sub LaunchItemFromPanel(itemPanel As Panel)
+        Dim tag = TryCast(itemPanel.Tag, ItemTag)
+        If tag Is Nothing Then Return
+        LaunchItem(tag.Path, tag.Arguments)
+    End Sub
+
+    Private Sub LaunchItem(path As String, Optional arguments As String = "")
         Try
+            Dim args As String = If(arguments, "").Trim()
+
+            ' URL + parametre: sorgu dizesi olarak eklenir
+            If args <> "" AndAlso IsUrl(path) Then
+                Dim sep As String = If(path.Contains("?"), "&", "?")
+                Process.Start(path & sep & args.TrimStart("?"c, "&"c))
+                Return
+            End If
+
+            ' Dosya + parametre: komut satırı olarak geçirilir
+            If args <> "" AndAlso File.Exists(path) Then
+                Process.Start(New ProcessStartInfo(path, args) With {.UseShellExecute = True})
+                Return
+            End If
+
             If IsUrl(path) Then
                 ' URL dogrudan tarayicida acilir (.url kisayolu silinmis olsa bile calisir)
                 Process.Start(path)
@@ -1086,10 +1108,7 @@ LoadIni()
 
     Private Sub MenuItemLaunch_Click(sender As Object, e As EventArgs) Handles MenuItemLaunch.Click
         If selectedItemPanel IsNot Nothing AndAlso selectedItemPanel.Tag IsNot Nothing Then
-            Dim itemData = TryCast(selectedItemPanel.Tag, Object)
-            If itemData IsNot Nothing Then
-                LaunchItem(itemData.Path)
-            End If
+            LaunchItemFromPanel(selectedItemPanel)
         End If
     End Sub
 
@@ -1132,9 +1151,9 @@ LoadIni()
                             picBox.Image = newIcon.ToBitmap()
 
                             ' Tag'deki iconPath'i güncelle
-                            Dim currentTag = TryCast(selectedItemPanel.Tag, Object)
+                            Dim currentTag = TryCast(selectedItemPanel.Tag, ItemTag)
                             If currentTag IsNot Nothing Then
-                                selectedItemPanel.Tag = New With {.Path = currentTag.Path, .IconPath = ofd.FileName}
+                                selectedItemPanel.Tag = New ItemTag With {.Path = currentTag.Path, .IconPath = ofd.FileName, .Arguments = currentTag.Arguments}
                             End If
 
                             SaveDataToDb()
@@ -1169,9 +1188,10 @@ LoadIni()
                 End If
 
                 ' Tag'i güncelle
-                Dim currentTag = TryCast(selectedItemPanel.Tag, Object)
+                Dim currentTag = TryCast(selectedItemPanel.Tag, ItemTag)
                 Dim currentIconPath As String = If(currentTag IsNot Nothing, currentTag.IconPath, "")
-                selectedItemPanel.Tag = New With {.Path = newPath, .IconPath = currentIconPath}
+                Dim currentArgs As String = If(currentTag IsNot Nothing, currentTag.Arguments, "")
+                selectedItemPanel.Tag = New ItemTag With {.Path = newPath, .IconPath = currentIconPath, .Arguments = currentArgs}
 
                 Dim picBox = selectedItemPanel.Controls.OfType(Of PictureBox)().FirstOrDefault()
                 If picBox IsNot Nothing Then
@@ -1256,6 +1276,88 @@ LoadIni()
         propsForm.ShowDialog(Me)
         propsForm.Dispose()
     End Sub
+
+    Private _miArguments As ToolStripMenuItem
+
+    Private Sub EnsureArgumentsMenuItem()
+        If _miArguments IsNot Nothing Then Return
+
+        _miArguments = New ToolStripMenuItem("Parametreler...")
+        AddHandler _miArguments.Click, AddressOf MenuItemArguments_Click
+
+        Dim idx As Integer = ContextMenuStripItem.Items.IndexOf(MenuItemProperties)
+        If idx < 0 Then idx = ContextMenuStripItem.Items.Count
+        ContextMenuStripItem.Items.Insert(idx, _miArguments)
+
+        AddHandler ContextMenuStripItem.Opening, Sub(s, ev)
+                                                     If langManager IsNot Nothing Then
+                                                         _miArguments.Text = langManager.GetText("MenuItemArguments", "Parameters...")
+                                                     End If
+                                                 End Sub
+    End Sub
+
+    Private Sub MenuItemArguments_Click(sender As Object, e As EventArgs)
+        If selectedItemPanel Is Nothing Then Return
+
+        Dim tag = TryCast(selectedItemPanel.Tag, ItemTag)
+        If tag Is Nothing Then Return
+
+        Dim value As String = ShowArgumentsDialog(If(tag.Arguments, ""))
+        If value Is Nothing Then Return
+
+        tag.Arguments = value
+        If TabControl1.SelectedTab IsNot Nothing Then
+            DatabaseManager.UpdateItemArguments(TabControl1.SelectedTab.Text, tag.Path, value)
+        End If
+    End Sub
+
+    Private Function ShowArgumentsDialog(currentValue As String) As String
+        Using dlg As New Form()
+            dlg.Text = langManager.GetText("ArgumentsTitle", "Parameters")
+            dlg.FormBorderStyle = FormBorderStyle.FixedDialog
+            dlg.StartPosition = FormStartPosition.CenterParent
+            dlg.MinimizeBox = False
+            dlg.MaximizeBox = False
+            dlg.ClientSize = New Size(520, 220)
+
+            Dim lbl As New Label With {
+                .Text = langManager.GetText("ArgumentsLabel", "Command line parameters / URL query:"),
+                .AutoSize = True,
+                .Location = New Point(12, 10)
+            }
+
+            Dim txt As New TextBox With {
+                .Multiline = True,
+                .ScrollBars = ScrollBars.Vertical,
+                .Location = New Point(12, 34),
+                .Size = New Size(496, 140),
+                .Text = currentValue
+            }
+
+            Dim btnOk As New Button With {
+                .Text = langManager.GetText("BtnSave", "Save"),
+                .DialogResult = DialogResult.OK,
+                .Location = New Point(352, 184),
+                .Size = New Size(75, 26)
+            }
+
+            Dim btnCancel As New Button With {
+                .Text = langManager.GetText("BtnCancel", "Cancel"),
+                .DialogResult = DialogResult.Cancel,
+                .Location = New Point(433, 184),
+                .Size = New Size(75, 26)
+            }
+
+            dlg.Controls.AddRange({lbl, txt, btnOk, btnCancel})
+            dlg.CancelButton = btnCancel
+
+            If dlg.ShowDialog(Me) = DialogResult.OK Then
+                Return txt.Text.Trim()
+            End If
+        End Using
+
+        Return Nothing
+    End Function
 
     Private Sub ApplySettings()
         Me.TopMost = alwaysOnTop
@@ -1885,9 +1987,19 @@ LoadIni()
         ' Mevcut panelleri temizle
         flowPanel.Controls.Clear()
 
+        ' Mevcut parametreleri yol ile eşle
+        Dim argMap As New Dictionary(Of String, String)(StringComparer.OrdinalIgnoreCase)
+        For Each dbItem In DatabaseManager.GetItemsByCategory(TabControl1.SelectedTab.Text)
+            If Not argMap.ContainsKey(dbItem.Path) Then
+                argMap(dbItem.Path) = If(dbItem.Arguments, "")
+            End If
+        Next
+
         ' Yeni sıralamaya göre yeniden ekle
         For Each item In newOrder
-            AddLauncherItem(flowPanel, item.Name, item.Path, item.IconPath)
+            Dim args As String = ""
+            If argMap.ContainsKey(item.Path) Then args = argMap(item.Path)
+            AddLauncherItem(flowPanel, item.Name, item.Path, item.IconPath, "", args)
         Next
 
         ' Veritabanına kaydet
@@ -2087,4 +2199,11 @@ LoadIni()
         ' Combo değişince yeni dili uygula
         ApplyCurrentLang()
     End Sub
+End Class
+
+' Launcher öğesinin taşıdığı veriler (Tag olarak kullanılır)
+Friend Class ItemTag
+    Public Property Path As String
+    Public Property IconPath As String
+    Public Property Arguments As String
 End Class

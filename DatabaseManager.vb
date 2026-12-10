@@ -21,7 +21,7 @@ Public Class DatabaseManager
     End Function
 
     ' Mevcut şema sürümü (yeni sürümlerde artır)
-    Public Const SchemaVersion As Integer = 1
+    Public Const SchemaVersion As Integer = 2
 
     Public Shared Function GetSchemaVersion() As Integer
         If Not File.Exists(DbPath) Then Return 0
@@ -78,10 +78,10 @@ Public Class DatabaseManager
                 ' Sürüm 1: mevcut başlangıç şeması (categories + items)
                 ' Tablolar InitializeDatabase'de zaten oluşturuluyor; sadece sürüm damgası işlenir.
             Case 2
-                ' Örnek: gelecekteki bir migration
-                ' Using cmd As New SQLiteCommand("ALTER TABLE items ADD COLUMN note TEXT DEFAULT ''", conn)
-                '     cmd.ExecuteNonQuery()
-                ' End Using
+                ' Sürüm 2: öğe parametreleri (uygulama komut satırı / URL sorgusu)
+                Using cmd As New SQLiteCommand("ALTER TABLE items ADD COLUMN arguments TEXT DEFAULT ''", conn)
+                    cmd.ExecuteNonQuery()
+                End Using
         End Select
     End Sub
 
@@ -103,7 +103,7 @@ Public Class DatabaseManager
             conn.Open()
             Using cmd As New SQLiteCommand(conn)
                 cmd.CommandText = "CREATE TABLE IF NOT EXISTS categories (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE);" & vbCrLf &
-                                  "CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY AUTOINCREMENT, category_id INTEGER NOT NULL, name TEXT NOT NULL, path TEXT NOT NULL, icon_path TEXT DEFAULT '', order_index INTEGER DEFAULT 0, icon_source TEXT DEFAULT 'Auto', FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE);"
+                                  "CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY AUTOINCREMENT, category_id INTEGER NOT NULL, name TEXT NOT NULL, path TEXT NOT NULL, icon_path TEXT DEFAULT '', order_index INTEGER DEFAULT 0, icon_source TEXT DEFAULT 'Auto', arguments TEXT DEFAULT '', FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE);"
                 cmd.ExecuteNonQuery()
             End Using
         End Using
@@ -182,6 +182,7 @@ Public Class DatabaseManager
         Public Property Path As String
         Public Property IconPath As String
         Public Property OrderIndex As Integer
+        Public Property Arguments As String
     End Class
 
     Public Class DbCategory
@@ -211,7 +212,7 @@ Public Class DatabaseManager
             End Using
 
             For Each cat In result
-                Using itemCmd As New SQLiteCommand("SELECT name, path, icon_path, order_index FROM items WHERE category_id = @catId ORDER BY order_index", conn)
+                Using itemCmd As New SQLiteCommand("SELECT name, path, icon_path, order_index, arguments FROM items WHERE category_id = @catId ORDER BY order_index", conn)
                     itemCmd.Parameters.AddWithValue("@catId", cat.Id)
                     Using itemReader = itemCmd.ExecuteReader()
                         While itemReader.Read()
@@ -219,7 +220,8 @@ Public Class DatabaseManager
                                 .Name = itemReader.GetString(0),
                                 .Path = itemReader.GetString(1),
                                 .IconPath = If(itemReader.IsDBNull(2), "", itemReader.GetString(2)),
-                                .OrderIndex = itemReader.GetInt32(3)
+                                .OrderIndex = itemReader.GetInt32(3),
+                                .Arguments = If(itemReader.IsDBNull(4), "", itemReader.GetString(4))
                             })
                         End While
                     End Using
@@ -243,7 +245,7 @@ Public Class DatabaseManager
                 If catObj Is Nothing Then Return result
                 Dim catId = CInt(catObj)
 
-                Using itemCmd As New SQLiteCommand("SELECT name, path, icon_path, order_index FROM items WHERE category_id = @catId ORDER BY order_index", conn)
+                Using itemCmd As New SQLiteCommand("SELECT name, path, icon_path, order_index, arguments FROM items WHERE category_id = @catId ORDER BY order_index", conn)
                     itemCmd.Parameters.AddWithValue("@catId", catId)
                     Using itemReader = itemCmd.ExecuteReader()
                         While itemReader.Read()
@@ -251,7 +253,8 @@ Public Class DatabaseManager
                                 .Name = itemReader.GetString(0),
                                 .Path = itemReader.GetString(1),
                                 .IconPath = If(itemReader.IsDBNull(2), "", itemReader.GetString(2)),
-                                .OrderIndex = itemReader.GetInt32(3)
+                                .OrderIndex = itemReader.GetInt32(3),
+                                .Arguments = If(itemReader.IsDBNull(4), "", itemReader.GetString(4))
                             })
                         End While
                     End Using
@@ -301,18 +304,19 @@ Public Class DatabaseManager
         End Using
     End Sub
 
-    Public Shared Sub AddItem(categoryId As Integer, name As String, path As String, iconPath As String, orderIndex As Integer, Optional iconSource As String = "Auto")
+    Public Shared Sub AddItem(categoryId As Integer, name As String, path As String, iconPath As String, orderIndex As Integer, Optional iconSource As String = "Auto", Optional arguments As String = "")
         If _dataDir = "" OrElse Not File.Exists(DbPath) Then Return
 
         Using conn As New SQLiteConnection(GetConnectionString())
             conn.Open()
-            Using cmd As New SQLiteCommand("INSERT INTO items (category_id, name, path, icon_path, order_index, icon_source) VALUES (@catId, @name, @path, @iconPath, @orderIdx, @iconSrc)", conn)
+            Using cmd As New SQLiteCommand("INSERT INTO items (category_id, name, path, icon_path, order_index, icon_source, arguments) VALUES (@catId, @name, @path, @iconPath, @orderIdx, @iconSrc, @arguments)", conn)
                 cmd.Parameters.AddWithValue("@catId", categoryId)
                 cmd.Parameters.AddWithValue("@name", name)
                 cmd.Parameters.AddWithValue("@path", path)
                 cmd.Parameters.AddWithValue("@iconPath", If(String.IsNullOrEmpty(iconPath), "", iconPath))
                 cmd.Parameters.AddWithValue("@orderIdx", orderIndex)
                 cmd.Parameters.AddWithValue("@iconSrc", iconSource)
+                cmd.Parameters.AddWithValue("@arguments", If(String.IsNullOrEmpty(arguments), "", arguments))
                 cmd.ExecuteNonQuery()
             End Using
         End Using
@@ -353,6 +357,20 @@ Public Class DatabaseManager
             conn.Open()
             Using cmd As New SQLiteCommand("UPDATE items SET name = @newName WHERE path = @path AND category_id = (SELECT id FROM categories WHERE name = @catName)", conn)
                 cmd.Parameters.AddWithValue("@newName", newName)
+                cmd.Parameters.AddWithValue("@path", itemPath)
+                cmd.Parameters.AddWithValue("@catName", categoryName)
+                cmd.ExecuteNonQuery()
+            End Using
+        End Using
+    End Sub
+
+    Public Shared Sub UpdateItemArguments(categoryName As String, itemPath As String, arguments As String)
+        If _dataDir = "" OrElse Not File.Exists(DbPath) Then Return
+
+        Using conn As New SQLiteConnection(GetConnectionString())
+            conn.Open()
+            Using cmd As New SQLiteCommand("UPDATE items SET arguments = @arguments WHERE path = @path AND category_id = (SELECT id FROM categories WHERE name = @catName)", conn)
+                cmd.Parameters.AddWithValue("@arguments", If(String.IsNullOrEmpty(arguments), "", arguments))
                 cmd.Parameters.AddWithValue("@path", itemPath)
                 cmd.Parameters.AddWithValue("@catName", categoryName)
                 cmd.ExecuteNonQuery()
@@ -475,14 +493,16 @@ Public Class DatabaseManager
                                 If lbl IsNot Nothing Then itemName = lbl.Text
 
                                 Dim itemIconPath = If(itemData.IconPath IsNot Nothing, itemData.IconPath.ToString(), "")
+                                Dim itemArguments = If(itemData.Arguments IsNot Nothing, itemData.Arguments.ToString(), "")
 
-                                cmd.CommandText = "INSERT INTO items (category_id, name, path, icon_path, order_index, icon_source) VALUES (@catId, @name, @path, @iconPath, @orderIdx, 'Auto')"
+                                cmd.CommandText = "INSERT INTO items (category_id, name, path, icon_path, order_index, icon_source, arguments) VALUES (@catId, @name, @path, @iconPath, @orderIdx, 'Auto', @arguments)"
                                 cmd.Parameters.Clear()
                                 cmd.Parameters.AddWithValue("@catId", catId)
                                 cmd.Parameters.AddWithValue("@name", itemName)
                                 cmd.Parameters.AddWithValue("@path", itemPath)
                                 cmd.Parameters.AddWithValue("@iconPath", If(String.IsNullOrEmpty(itemIconPath), "", itemIconPath))
                                 cmd.Parameters.AddWithValue("@orderIdx", orderIdx)
+                                cmd.Parameters.AddWithValue("@arguments", itemArguments)
                                 cmd.ExecuteNonQuery()
 
                                 orderIdx += 1
