@@ -37,9 +37,17 @@ jobs:
         shell: cmd
         run: choco install innosetup --no-progress -y
 
+      - name: Read version
+        id: version
+        shell: pwsh
+        run: |
+          $asm = Get-Content "My Project\AssemblyInfo.vb" -Raw
+          $v = [regex]::Match($asm, 'AssemblyVersion\("([^"]+)"\)').Groups[1].Value
+          "value=$v" >> $env:GITHUB_OUTPUT
+
       - name: Build installer
         shell: cmd
-        run: iscc "setup\RiaLauncher.iss"
+        run: iscc /DMyAppVersion=${{ steps.version.outputs.value }} "setup\RiaLauncher.iss"
 
       - name: Create portable zip
         shell: pwsh

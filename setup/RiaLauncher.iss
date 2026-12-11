@@ -6,8 +6,11 @@
 ; Per-user installation (no administrator rights required).
 
 #define MyAppName "RiaLauncher"
-#define MyAppVersion "2.0.0.18"
-#define MyAppVerName "RiaLauncher 2.0.0.18"
+; Surum, workflow tarafindan AssemblyInfo.vb'den okunup /DMyAppVersion=... ile verilir.
+#ifndef MyAppVersion
+  #define MyAppVersion "0.0.0.0"
+#endif
+#define MyAppVerName "RiaLauncher " + MyAppVersion
 #define MyAppPublisher "Riasoft"
 #define MyAppExeName "RiaLauncher.exe"
 #define MyBuildDir "..\bin\Release"
