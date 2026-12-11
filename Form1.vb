@@ -41,6 +41,7 @@ Public Class Form1
     Private autoUpdateEnabled As Boolean = True
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         EnsureArgumentsMenuItem()
+        Telemetry.SendOncePerDay()
         sRootDir = GetRootDir()
         sAssetDir = sRootDir & "\assets\"
         sLogoDir = sRootDir & "\assets\logo\"
