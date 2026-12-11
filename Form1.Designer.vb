@@ -309,46 +309,46 @@ Partial Class Form1
         'MenuDosyaCikis
         '
         Me.MenuDosyaCikis.Name = "MenuDosyaCikis"
-        Me.MenuDosyaCikis.Size = New System.Drawing.Size(93, 22)
+        Me.MenuDosyaCikis.Size = New System.Drawing.Size(92, 22)
         Me.MenuDosyaCikis.Text = "E&xit"
         '
         'MenuSekmeler
         '
         Me.MenuSekmeler.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MenuSekmelerYeni, Me.MenuSekmelerAdDegistir, Me.MenuSekmelerSil, Me.ToolStripSeparator1, Me.MenuSekmelerYenile})
         Me.MenuSekmeler.Name = "MenuSekmeler"
-        Me.MenuSekmeler.Size = New System.Drawing.Size(42, 23)
+        Me.MenuSekmeler.Size = New System.Drawing.Size(43, 23)
         Me.MenuSekmeler.Text = "&Tabs"
         '
         'MenuSekmelerYeni
         '
         Me.MenuSekmelerYeni.Name = "MenuSekmelerYeni"
         Me.MenuSekmelerYeni.ShortcutKeys = CType((System.Windows.Forms.Keys.Control Or System.Windows.Forms.Keys.N), System.Windows.Forms.Keys)
-        Me.MenuSekmelerYeni.Size = New System.Drawing.Size(173, 22)
+        Me.MenuSekmelerYeni.Size = New System.Drawing.Size(174, 22)
         Me.MenuSekmelerYeni.Text = "&New Tab"
         '
         'MenuSekmelerAdDegistir
         '
         Me.MenuSekmelerAdDegistir.Name = "MenuSekmelerAdDegistir"
-        Me.MenuSekmelerAdDegistir.Size = New System.Drawing.Size(173, 22)
+        Me.MenuSekmelerAdDegistir.Size = New System.Drawing.Size(174, 22)
         Me.MenuSekmelerAdDegistir.Text = "Rename &Tab"
         '
         'MenuSekmelerSil
         '
         Me.MenuSekmelerSil.Name = "MenuSekmelerSil"
         Me.MenuSekmelerSil.ShortcutKeys = CType((System.Windows.Forms.Keys.Control Or System.Windows.Forms.Keys.W), System.Windows.Forms.Keys)
-        Me.MenuSekmelerSil.Size = New System.Drawing.Size(173, 22)
+        Me.MenuSekmelerSil.Size = New System.Drawing.Size(174, 22)
         Me.MenuSekmelerSil.Text = "&Delete Tab"
         '
         'ToolStripSeparator1
         '
         Me.ToolStripSeparator1.Name = "ToolStripSeparator1"
-        Me.ToolStripSeparator1.Size = New System.Drawing.Size(170, 6)
+        Me.ToolStripSeparator1.Size = New System.Drawing.Size(171, 6)
         '
         'MenuSekmelerYenile
         '
         Me.MenuSekmelerYenile.Name = "MenuSekmelerYenile"
         Me.MenuSekmelerYenile.ShortcutKeys = System.Windows.Forms.Keys.F5
-        Me.MenuSekmelerYenile.Size = New System.Drawing.Size(173, 22)
+        Me.MenuSekmelerYenile.Size = New System.Drawing.Size(174, 22)
         Me.MenuSekmelerYenile.Text = "&Refresh Tab"
         '
         'MenuSiralama
@@ -369,7 +369,7 @@ Partial Class Form1
         Me.MenuTools.BackColor = System.Drawing.Color.Transparent
         Me.MenuTools.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MenuToolsCmd, Me.MenuToolsPowershell, Me.MenuToolsTaskMgr, Me.MenuToolsServices, Me.ToolStripSeparator4, Me.MenuToolsShowDesktop, Me.MenuToolsRestoreDesktop, Me.ToolStripSeparator5, Me.MenuToolsControlPanel, Me.MenuToolsNetworkCenter, Me.MenuToolsDeviceManager, Me.ToolStripSeparator6, Me.MenuToolsComputerName, Me.MenuToolsIPAddress})
         Me.MenuTools.Name = "MenuTools"
-        Me.MenuTools.Size = New System.Drawing.Size(46, 23)
+        Me.MenuTools.Size = New System.Drawing.Size(47, 23)
         Me.MenuTools.Text = "&Tools"
         '
         'MenuToolsCmd
@@ -457,26 +457,26 @@ Partial Class Form1
         '
         Me.MenuSystem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MenuSystemKlasor})
         Me.MenuSystem.Name = "MenuSystem"
-        Me.MenuSystem.Size = New System.Drawing.Size(53, 23)
+        Me.MenuSystem.Size = New System.Drawing.Size(57, 23)
         Me.MenuSystem.Text = "&System"
         '
         'MenuSystemKlasor
         '
         Me.MenuSystemKlasor.Name = "MenuSystemKlasor"
-        Me.MenuSystemKlasor.Size = New System.Drawing.Size(200, 22)
+        Me.MenuSystemKlasor.Size = New System.Drawing.Size(207, 22)
         Me.MenuSystemKlasor.Text = "Open RiaLauncher &Folder"
         '
         'MenuUpdate
         '
         Me.MenuUpdate.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MenuUpdateKontrol})
         Me.MenuUpdate.Name = "MenuUpdate"
-        Me.MenuUpdate.Size = New System.Drawing.Size(53, 23)
+        Me.MenuUpdate.Size = New System.Drawing.Size(57, 23)
         Me.MenuUpdate.Text = "&Update"
         '
         'MenuUpdateKontrol
         '
         Me.MenuUpdateKontrol.Name = "MenuUpdateKontrol"
-        Me.MenuUpdateKontrol.Size = New System.Drawing.Size(200, 22)
+        Me.MenuUpdateKontrol.Size = New System.Drawing.Size(171, 22)
         Me.MenuUpdateKontrol.Text = "Check for &Updates"
         '
         'MenuYardim
@@ -486,65 +486,65 @@ Partial Class Form1
         Me.MenuYardim.Size = New System.Drawing.Size(44, 23)
         Me.MenuYardim.Text = "&Help"
         '
-        'MenuYardimDokumanlar (Help Page)
+        'MenuYardimDokumanlar
         '
         Me.MenuYardimDokumanlar.Name = "MenuYardimDokumanlar"
-        Me.MenuYardimDokumanlar.Size = New System.Drawing.Size(180, 22)
+        Me.MenuYardimDokumanlar.Size = New System.Drawing.Size(148, 22)
         Me.MenuYardimDokumanlar.Text = "&Help Page"
         '
-        'MenuYardimWeb (Web Site)
+        'MenuYardimWeb
         '
         Me.MenuYardimWeb.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MenuYardimWebSite, Me.MenuYardimGithub})
         Me.MenuYardimWeb.Name = "MenuYardimWeb"
-        Me.MenuYardimWeb.Size = New System.Drawing.Size(180, 22)
+        Me.MenuYardimWeb.Size = New System.Drawing.Size(148, 22)
         Me.MenuYardimWeb.Text = "&Web Site"
         '
         'MenuYardimWebSite
         '
         Me.MenuYardimWebSite.Name = "MenuYardimWebSite"
-        Me.MenuYardimWebSite.Size = New System.Drawing.Size(200, 22)
+        Me.MenuYardimWebSite.Size = New System.Drawing.Size(185, 22)
         Me.MenuYardimWebSite.Text = "Rialauncher &Web Site"
         '
         'MenuYardimGithub
         '
         Me.MenuYardimGithub.Name = "MenuYardimGithub"
-        Me.MenuYardimGithub.Size = New System.Drawing.Size(200, 22)
+        Me.MenuYardimGithub.Size = New System.Drawing.Size(185, 22)
         Me.MenuYardimGithub.Text = "&Github Repo"
         '
         'MenuYardimLisans
         '
         Me.MenuYardimLisans.Name = "MenuYardimLisans"
-        Me.MenuYardimLisans.Size = New System.Drawing.Size(180, 22)
+        Me.MenuYardimLisans.Size = New System.Drawing.Size(148, 22)
         Me.MenuYardimLisans.Text = "&License Terms"
         '
         'MenuYardimHakkinda
         '
         Me.MenuYardimHakkinda.Name = "MenuYardimHakkinda"
-        Me.MenuYardimHakkinda.Size = New System.Drawing.Size(180, 22)
+        Me.MenuYardimHakkinda.Size = New System.Drawing.Size(148, 22)
         Me.MenuYardimHakkinda.Text = "&About..."
         '
         'ContextMenuStripTab
         '
         Me.ContextMenuStripTab.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MenuTabYeni, Me.MenuTabAdDegistir, Me.MenuTabSil})
         Me.ContextMenuStripTab.Name = "ContextMenuStripTab"
-        Me.ContextMenuStripTab.Size = New System.Drawing.Size(120, 70)
+        Me.ContextMenuStripTab.Size = New System.Drawing.Size(121, 70)
         '
         'MenuTabYeni
         '
         Me.MenuTabYeni.Name = "MenuTabYeni"
-        Me.MenuTabYeni.Size = New System.Drawing.Size(119, 22)
+        Me.MenuTabYeni.Size = New System.Drawing.Size(120, 22)
         Me.MenuTabYeni.Text = "New Tab"
         '
         'MenuTabAdDegistir
         '
         Me.MenuTabAdDegistir.Name = "MenuTabAdDegistir"
-        Me.MenuTabAdDegistir.Size = New System.Drawing.Size(119, 22)
+        Me.MenuTabAdDegistir.Size = New System.Drawing.Size(120, 22)
         Me.MenuTabAdDegistir.Text = "Rename"
         '
         'MenuTabSil
         '
         Me.MenuTabSil.Name = "MenuTabSil"
-        Me.MenuTabSil.Size = New System.Drawing.Size(119, 22)
+        Me.MenuTabSil.Size = New System.Drawing.Size(120, 22)
         Me.MenuTabSil.Text = "Delete"
         '
         'MenuPanel

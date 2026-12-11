@@ -1,4 +1,4 @@
-﻿Imports System.Resources
+Imports System.Resources
 Imports System
 Imports System.Reflection
 Imports System.Runtime.InteropServices
@@ -29,6 +29,6 @@ Imports System.Runtime.InteropServices
 '      Revision
 '
 
-<Assembly: AssemblyVersion("2.0.0.18")>
-<Assembly: AssemblyFileVersion("2.0.0.18")>
+<Assembly: AssemblyVersion("2.0.0.19")>
+<Assembly: AssemblyFileVersion("2.0.0.19")>
 <Assembly: NeutralResourcesLanguage("")>
