@@ -1,3 +1,9 @@
 RiaLauncher v2.0.0.19
 
 1. Per-item parameters added. Right-click an item and choose "Parameters..." to store command-line arguments for an application or a query string for a URL. Applications receive the arguments at launch; URLs append them to the address. Database schema upgraded to version 2 (items.arguments); existing items are preserved.
+
+---
+Install: extract RiaLauncher.zip to a folder and run RiaLauncher.exe.
+Upgrade: extract the new zip over the same folder; Data\RiaLauncher.db and assets\settings.ini are kept.
+Fresh folder: copy Data\RiaLauncher.db from the old installation to keep your shortcuts.
+Requirements: Windows 10 or later, .NET Framework 4.7.2.

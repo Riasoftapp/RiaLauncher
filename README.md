@@ -41,6 +41,28 @@ Portable:
 2. Extract the files to the location of your choice
 3. Run `RiaLauncher.exe`
 
+The zip contains only the program files. It has **no `Data` folder and no
+`settings.ini`**, so it never overwrites your existing data.
+
+#### Where your data lives
+
+| Item | Path |
+|---|---|
+| Shortcuts and categories | `<program folder>\Data\RiaLauncher.db` (SQLite) |
+| Settings (language, view mode, ...) | `<program folder>\assets\settings.ini` |
+| Icons and media | `<program folder>\assets\`, `<program folder>\uploads\` |
+
+#### Upgrading
+
+- **Same folder:** extract the new zip over the existing folder (or replace only
+  `RiaLauncher.exe`). `Data\RiaLauncher.db` stays untouched and is upgraded
+  automatically on first start.
+- **New folder:** copy `Data\RiaLauncher.db` (and `assets\settings.ini` if you
+  changed settings) from the old folder before the first start. Otherwise the
+  new copy starts with an empty database.
+- **Before upgrading:** copy `Data\RiaLauncher.db` somewhere safe. Downgrading is
+  not officially supported, but older versions simply ignore newer columns.
+
 Every release lists the SHA-256 checksum of the installer. Because the installer is
 not digitally signed yet, Windows SmartScreen may show a "Windows protected your PC"
 prompt: choose **More info** and then **Run anyway**.
