@@ -402,3 +402,6 @@ FodyWeavers.xsd
 
 # Yerel arsiv
 _90_arsiv/
+
+# Surum notlari depoda izlenir
+!update/change.log

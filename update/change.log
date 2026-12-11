@@ -1,0 +1,84 @@
+RiaLauncher Changelog
+
+v2.0.0.19
+---------
+1. Per-item parameters added. Right-click an item and choose "Parameters..." to store command-line arguments for an application or a query string for a URL. Applications receive the arguments at launch; URLs append them to the address. Database schema upgraded to version 2 (items.arguments); existing items are preserved.
+
+v2.0.0.18
+---------
+1. Fixed drag & drop of a web browser URL into RiaLauncher. The drop was rejected because only ANSI "Text" was accepted, while browsers provide the URL as UnicodeText / text/uri-list / HTML Format. Now all these formats are recognized and the URL is added as a shortcut.
+
+v2.0.0.17
+---------
+1. URL (http/https) items now use the web48.png icon instead of the home24.png icon.
+
+v2.0.0.16
+---------
+1. Fixed the main Help menu "License Terms" item still showing the old short license MessageBox. It now opens the same scrollable Apache License 2.0 dialog as the About form.
+
+v2.0.0.15
+---------
+1. License and Terms dialog now shows the full Apache License 2.0 text (scrollable). The opening line "This software is free for personal and commercial use." is kept; the old short license lines were removed.
+
+v2.0.0.14
+---------
+1. Real translations added for Japanese, Korean, Chinese and Arabic language files (previously missing/corrupted). All 11 languages now display in their own language.
+
+v2.0.0.13
+---------
+1. Arabic, Chinese, Japanese and Korean language files were regenerated as valid (line-by-line) files based on en.lng, so they now load cleanly and fall back to English instead of being corrupted single-line files. They are ready to be filled with real translations.
+
+v2.0.0.12
+---------
+1. Language files repaired: German, Spanish, French, Italian and Latin now load correctly (the .lng files were concatenated onto a single line and their special characters were double-encoded). These languages are fully usable again.
+2. Arabic, Chinese, Japanese and Korean .lng files were found to be irreversibly corrupted at the source (replacement characters), so they still fall back to English until corrected translation files are provided.
+
+v2.0.0.11
+---------
+1. New "System" menu (Open RiaLauncher Folder) and "Update" menu (Check for Updates) added before Help.
+2. Help menu updated: "Help Page" opens the online help; "Web Site" submenu (Rialauncher Web Site, Github Repo). "Download Documentation" and "Donate" removed; License Terms and About kept.
+3. About form "Home Page" link updated to the RiaLauncher website.
+
+v2.0.0.10
+---------
+1. Help menu: added "Open RiaLauncher Folder" item that opens the application's directory in File Explorer.
+
+v2.0.0.9
+--------
+1. URL items now persist after restart (they were skipped on load because of a file-existence check).
+2. Items whose target file/folder no longer exists are shown with the "unavailable" icon and a "(missing)" suffix (instead of being hidden).
+3. "Open in Explorer" now opens the parent folder even when the target file/folder has been deleted.
+4. Removed the unnecessary "tab refreshed" information dialog shown after refreshing a tab.
+
+v2.0.0.8
+--------
+1. You can now drag a URL directly into RiaLauncher: drop a .url shortcut (e.g. from the desktop) or drag the address from a browser's address bar.
+2. Dropped URLs are added as web items (with the web icon) using the real link; the item name is taken from the URL.
+
+v2.0.0.7
+--------
+1. URL items now store the real URL instead of the .url shortcut path.
+2. Deleting the .url shortcut no longer removes the item from the database; it remains launchable.
+3. Existing .url items are upgraded to real URLs on startup.
+
+v2.0.0.6
+--------
+1. About dialog: app name is now "RiaLauncher" (was "WinLauncher").
+2. About dialog shows the real/current version number (dynamic) instead of a hardcoded "2.0".
+3. License status changed to "Free for Personal and Commercial use"; copyright line removed.
+
+v2.0.0.5
+--------
+1. Update dialog "Yes/No" buttons are now shown in English regardless of system language.
+
+v2.0.0.4
+--------
+1. Update dialog now decodes the changelog as UTF-8 (fixes garbled text on non-English locales).
+2. Release notes / changelog are now written in English.
+
+v2.0.0.3
+--------
+1. Item "Properties" dialog added (name, full path, exists, custom icon).
+2. Properties dialog: copy name / folder path / full path, open in Explorer.
+3. Main window position and size are saved to settings.ini and restored on startup.
+4. GitHub-based auto-update and database migration support.
