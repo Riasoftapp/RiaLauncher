@@ -21,6 +21,7 @@ Public Class AboutForm
         lblCopyright.Text = Form1.langManager.GetText("AboutCopyright", "© 2024-2025 Hikmet Alp Alemdaroğlu")
         lblWebSiteLabel.Text = Form1.langManager.GetText("AboutWebSiteLabel", "Web Site:")
         lblEmailLabel.Text = Form1.langManager.GetText("AboutEmailLabel", "Support Email:")
+        llKvkk.Text = Form1.langManager.GetText("AboutKvkk", "KVKK")
 
         ' Eski/gereksiz etiketleri gizle ve yerlesimi siklastir
         lblFreeUse.Visible = False
@@ -101,5 +102,15 @@ Public Class AboutForm
 
     Private Sub lblVersion_Click(sender As Object, e As EventArgs) Handles lblVersion.Click
 
+    End Sub
+Private Sub llKvkk_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles llKvkk.LinkClicked
+        Try
+            Dim lang As String = Form1.langManager.GetCurrentLanguage()
+            Dim url As String = If(lang IsNot Nothing AndAlso lang.StartsWith("tr", StringComparison.OrdinalIgnoreCase), "https://riasoft.net/tr/kvkk.html", "https://riasoft.net/en/privacy.html")
+            Process.Start(url)
+        Catch ex As Exception
+            Dim msg As String = String.Format(Form1.langManager.GetText("MsgKvkkError", "Privacy notice could not be opened: {0}"), ex.Message)
+            MessageBox.Show(msg, Form1.langManager.GetText("MsgError", "Error"), MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
     End Sub
 End Class

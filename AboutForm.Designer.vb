@@ -31,6 +31,7 @@ Partial Class AboutForm
         Me.btnAnaSayfa = New System.Windows.Forms.Button()
         Me.btnLisans = New System.Windows.Forms.Button()
         Me.btnKapat = New System.Windows.Forms.Button()
+        Me.llKvkk = New System.Windows.Forms.LinkLabel()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -183,6 +184,16 @@ Partial Class AboutForm
         Me.btnKapat.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.btnKapat.UseVisualStyleBackColor = True
         '
+        'llKvkk
+        '
+        Me.llKvkk.AutoSize = True
+        Me.llKvkk.Font = New System.Drawing.Font("Segoe UI", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(162, Byte))
+        Me.llKvkk.Location = New System.Drawing.Point(240, 250)
+        Me.llKvkk.Name = "llKvkk"
+        Me.llKvkk.TabIndex = 9
+        Me.llKvkk.TabStop = True
+        Me.llKvkk.Text = "KVKK"
+        '
         'AboutForm
         '
         Me.AcceptButton = Me.btnKapat
@@ -191,6 +202,7 @@ Partial Class AboutForm
         Me.CancelButton = Me.btnKapat
         Me.ClientSize = New System.Drawing.Size(390, 280)
         Me.Controls.Add(Me.btnKapat)
+        Me.Controls.Add(Me.llKvkk)
         Me.Controls.Add(Me.btnLisans)
         Me.Controls.Add(Me.btnAnaSayfa)
         Me.Controls.Add(Me.lblEmail)
@@ -225,4 +237,5 @@ Partial Class AboutForm
     Friend WithEvents btnAnaSayfa As Button
     Friend WithEvents btnLisans As Button
     Friend WithEvents btnKapat As Button
+    Friend WithEvents llKvkk As LinkLabel
 End Class

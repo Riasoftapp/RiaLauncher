@@ -110,6 +110,7 @@ MsgUpdateFound=A new version is available: v{0}{1}{1}{2}{1}{1}Download and insta
 ; Messages - AboutForm
 AboutVersion=Version {0}
 MsgWebSiteError=Cannot open website: {0}
+MsgKvkkError=Cannot open privacy notice: {0}
 MsgEmailError=Cannot open email application: {0}
 
 ; Messages - Manual Sort
@@ -175,6 +176,7 @@ AboutFreeUse=Free for Personal Use
 AboutCopyright=© 2024-2025 Hikmet Alp Alemdaroğlu
 AboutWebSiteLabel=Web Site:
 AboutEmailLabel=Support Email:
+AboutKvkk=Privacy
 AboutBtnAnaSayfa=Home Page
 AboutBtnLisans=License Terms
 AboutBtnKapat=Close

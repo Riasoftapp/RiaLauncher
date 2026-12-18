@@ -110,6 +110,7 @@ MsgUpdateFound=Yeni bir sürüm mevcut: v{0}{1}{1}{2}{1}{1}Şimdi indir ve kur?
 ; Messages - AboutForm
 AboutVersion=Versiyon {0}
 MsgWebSiteError=Web sitesi açılamadı: {0}
+MsgKvkkError=KVKK metni açılamadı: {0}
 MsgEmailError=E-posta uygulaması açılamadı: {0}
 
 ; Messages - Manual Sort
@@ -175,6 +176,7 @@ AboutFreeUse=Kişisel Kullanım İçin Ücretsizdir
 AboutCopyright=© 2024-2025 Hikmet Alp Alemdaroğlu
 AboutWebSiteLabel=Web Site:
 AboutEmailLabel=Destek E-posta:
+AboutKvkk=KVKK
 AboutBtnAnaSayfa=Ana Sayfa
 AboutBtnLisans=Lisans Koşulları
 AboutBtnKapat=Kapat
